@@ -3,7 +3,6 @@ In this section I deal with.
 
 * Registering GenericBizRunner with ASP.NET DI
 * Registering the AutoMapper mappings
-
 * Registering your business logic with DI
 
 ## Summary
