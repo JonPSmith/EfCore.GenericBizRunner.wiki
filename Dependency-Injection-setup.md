@@ -20,9 +20,9 @@ See [BizRunnerDiModule.cs](https://github.com/JonPSmith/EfCore.GenericBizRunner/
 The GenericBizRunner library has two AutoFac modules which will register the GenericBizRunner services.
 
 ### BizRunnerDiModule<TDefaultDbContext>
-This is the default registering module, which also registers the given `TDefaultDbContext` type to the EF Core type `DbContext`, as well as the `BizRunnerDiModuleBoundedContexts` version. You register this with AutoFac as follows
+This is the default registering module, which also registers the given `TDefaultDbContext` type to the EF Core type `DbContext`, as well as the `BizRunnerDiModuleBoundedContexts` version. You register this with AutoFac as follows, where `YourContext` is the application's DbContext to access your database.
 ```c#
-containerBuilder.RegisterModule(new BizRunnerDiModule<EfCoreContext>());
+containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());
 ```
 
 ### BizRunnerDiModuleBoundedContexts
