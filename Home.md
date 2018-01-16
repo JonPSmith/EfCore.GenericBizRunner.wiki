@@ -5,7 +5,7 @@ GenericBizRunner is a library to help write and run business logic that is using
 *NOTE: There is a much longer article called [A library to run your business logic when using Entity Framework Core](#) which gives a more detailed account of how to use the GenericBizRunner library, with examples.*
 
 ## 1. Install the following NuGet packages
-1. [EfCore.GenericBizRunner] in the following projects/assemblies:
+1. [EfCore.GenericBizRunner](#) in the following projects/assemblies:
    1. The project/assembly(s) that hold your business logic.
    2. The ASP.NET Core project/assembly (for setup).
 2. [AutoMapper](https://www.nuget.org/packages/AutoMapper/) in the project/assembly(s) where you are going to create presentation-focused DTOs (see [Using presentation-focused DTOs](#)).
@@ -46,3 +46,5 @@ var order = service.RunBizAction<MyOutputClass>(myInputDtoInstance);
 *Note: there are different versions of the `RunBizAction` depending on whether the business logic has an input and/or an output.*
 
 You can find out if the business logic ran successfully by testing the `service.Status.HasErrors` boolean property. You can access any errors via the `service.Status.Errors` property. if the business logic ran successfully the `service.Status.Message` will contain a sensible success message.
+
+See [Running your business logic](#) for more.
