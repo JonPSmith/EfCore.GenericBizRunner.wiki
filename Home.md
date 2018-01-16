@@ -1,3 +1,48 @@
-Welcome to the EfCore.GenericBizRunner wiki!
+# Quick start on GenericBizRunner
 
+GenericBizRunner is a library to help write and run business logic that is using Entity Framework Core (EF Core) library for database accesses, normally in an ASP.NET Core web application.
 
+*NOTE: There is a much longer article called [A library to run your business logic when using Entity Framework Core](#) which gives a more detailed account of how to use the GenericBizRunner library, with examples.*
+
+## 1. Install the following NuGet packages
+1. [EfCore.GenericBizRunner] in the following projects/assemblies:
+   1. The project/assembly(s) that hold your business logic.
+   2. The ASP.NET Core project/assembly (for setup).
+2. [AutoMapper](https://www.nuget.org/packages/AutoMapper/) in the project/assembly(s) where you are going to create presentation-focused DTOs (see [Using presentation-focused DTOs](#)).
+3. [AutoMapper.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection/) in the project/assembly where you set up dependency injection.
+4. You most likely will need [Autofac.Extensions.DependencyInjection](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection/) in the project/assembly where you set up dependency injection.
+
+## 2. Build your business logic using GenericBizRunner pattern
+Your business logic has to:
+1. Implement the [`IBizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/IBizActionStatus.cs) interface, which you can do by inheriting the 
+[`BizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/BizActionStatus.cs) abstract class
+2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction???` interface (see ???).
+
+See [Your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Your-Business-logic) for more.
+
+## 3. Register everything into the Dependency Injection (DI) container
+Assuming you are going to use AutoFac DI container you need to:
+1. Register GenericBizRunner with `containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());`
+2. Register AutoMapper with `services.AddAutoMapper();`
+3. Register your business logic. I recommend AutoFac's assembly scanning, e.g.  
+builder.RegisterAssemblyTypes(GetType().Assembly).AsImplementedInterfaces();
+
+See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Dependency-Injection-setup) for more.
+
+## 4. Create a BizRunner with your business logic
+In places where you can inject via DI then if you wanted to run an synchronous business logic who's interface was `IMyBizLogic`, then you would use this signature: `IActionService<IMyBizLogic>`.  
+For instance, if you were using an ASP.NET Core `Action` method inside a controller you could inject the BizRunner service using the `[FromService]` in the actions' parameter, e.g.
+```c#
+public IActionResult PlaceOrder(PlaceOrderInDto dto, 
+    [FromServices]IActionService<IMyBizLogic> service)
+```
+
+## 5. Running the business logic
+Assuming you have a variable called `service` with an instance of the BizRunner service, as setup by the last step, then you can run it by calling.
+```c#
+var order = service.RunBizAction<MyOutputClass>(myInputDtoInstance);
+```
+
+*Note: there are different versions of the `RunBizAction` depending on whether the business logic has an input and/or an output.*
+
+You can find out if the business logic ran successfully by testing the `service.Status.HasErrors` boolean property. You can access any errors via the `service.Status.Errors` property. if the business logic ran successfully the `service.Status.Message` will contain a sensible success message.
