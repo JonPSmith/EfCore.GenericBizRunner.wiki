@@ -1,23 +1,22 @@
 You need to build 
 :x:
 
-## The GenericAction interfaces
 | **Interface** | **In** | **Out** | **Async?** | **Write to Db** |
-| --- | --- | --- | --- | --- |
-| IGenericAction&lt;TIn, TOut&gt; | :ok: | :ok: | :x: | :x: |
-| IGenericActionAsync&lt;TIn, TOut&gt; | :ok: | :ok: | :ok: | :x: |
-| IGenericActionWriteDb&lt;TIn, TOut&gt; | :ok: | :ok: | :x: | :ok: |
-| IGenericActionAsyncWriteDb&lt;TIn, TOut&gt; | :ok: | :ok: | :ok: | :ok: |
+| --- | :---: | :---: | :---: | :---: |
+| IGenericAction&lt;TIn, TOut&gt; | :white_check_mark: | :white_check_mark: | :x: | :x: |
+| IGenericActionAsync&lt;TIn, TOut&gt; | :white_check_mark: | :white_check_mark: | :white_check_mark: | :x: |
+| IGenericActionWriteDb&lt;TIn, TOut&gt; | :white_check_mark: | :white_check_mark: | :x: | :white_check_mark: |
+| IGenericActionAsyncWriteDb&lt;TIn, TOut&gt; | :white_check_mark: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 |   |   |   |   |   |
-| IGenericActionInOnly&lt;TIn&gt; | :ok: | :x: | :x: | :x: |
-| IGenericActionInOnlyAsync&lt;TIn&gt; | :ok: | :x: | :ok: | :x: |
-| IGenericActionInOnlyWriteDb&lt;TIn&gt; | :ok: | :x: | :x: | :ok: |
-| IGenericActionInOnlyAsyncWriteDB&lt;TIn&gt; | :ok: | :x: | :ok: | :ok: |
+| IGenericActionInOnly&lt;TIn&gt; | :white_check_mark: | :x: | :x: | :x: |
+| IGenericActionInOnlyAsync&lt;TIn&gt; | :white_check_mark: | :x: | :white_check_mark: | :x: |
+| IGenericActionInOnlyWriteDb&lt;TIn&gt; | :white_check_mark: | :x: | :x: | :white_check_mark: |
+| IGenericActionInOnlyAsyncWriteDB&lt;TIn&gt; | :white_check_mark: | :x: | :white_check_mark: | :white_check_mark: |
 |   |   |   |   |   |
-| IGenericActionOutOnly&lt;TOut&gt; | :x: | :ok: | :x: | :x: |
-| IGenericActionOutOnlyAsync&lt;TOut&gt; | :x: | :ok: | :ok: | :x: |
-| IGenericActionOutOnlyWriteDb&lt;TOut&gt; | :x: | :ok: | :x: | :ok: |
-| IGenericActionOutOnlyAsyncWriteDb&lt;TOut&gt; | :x: | :ok: | :ok: | :ok: |
+| IGenericActionOutOnly&lt;TOut&gt; | :x: | :white_check_mark: | :x: | :x: |
+| IGenericActionOutOnlyAsync&lt;TOut&gt; | :x: | :white_check_mark: | :white_check_mark: | :x: |
+| IGenericActionOutOnlyWriteDb&lt;TOut&gt; | :x: | :white_check_mark: | :x: | :white_check_mark: |
+| IGenericActionOutOnlyAsyncWriteDb&lt;TOut&gt; | :x: | :white_check_mark: | :white_check_mark: | :white_check_mark: |
 
 
 
