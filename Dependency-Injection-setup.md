@@ -1,9 +1,10 @@
 GenericBizRunner is best used with Dependency Injection (DI). 
 In this section I deal with.
 
-* Registering your business logic with DI
 * Registering GenericBizRunner with ASP.NET DI
 * Registering the AutoMapper mappings
+
+* Registering your business logic with DI
 
 ## Summary
 
@@ -15,6 +16,32 @@ on using AutoFac. You can see how I set up my `ExampleWebApp` by looking at its
 
 *You can use other DI containers, but you will need to write some code to register GenericBizRunner. 
 See [BizRunnerDiModule.cs](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/Configuration/BizRunnerDiModule.cs) for AutoFac version*
+
+## Registering GenericBizRunner with ASP.NET DI
+The GenericBizRunner library has two AutoFac modules which will register the GenericBizRunner services.
+
+### BizRunnerDiModule<TDefaultDbContext>
+This is the default registering module, which also registers the given `TDefaultDbContext` type to the EF Core type `DbContext`, as well as the `BizRunnerDiModuleBoundedContexts` version. You register this with AutoFac as follows
+```c#
+containerBuilder.RegisterModule(new BizRunnerDiModule<EfCoreContext>());
+```
+
+### BizRunnerDiModuleBoundedContexts
+If you con't want to use a default DbContext then you can use the `BizRunnerDiModuleBoundedContexts` AutoFac module. This only registers the two-part BizRunner's, e.g. `IActionService<YourContext, IYourBizLogic>`. See [Using Bounded Contexts](#) for more on this.
+
+To register this Autofac modele you would use
+```c#
+containerBuilder.RegisterModule(new BizRunnerDiModuleBoundedContexts());
+```
+
+## Registering the AutoMapper mappings
+The GenericBizRunner's `GenericAction(From\To)BizDto(Async)` classes, known as presentation-focused DTO, use AutoMapper to do the copying between the presentation-focused DTOs and the business-focused DTOs. You therefore need to regisiter these mappings with the DI.
+
+I use the AutoMapper own .NET Core DI NuGet package `AutoMapper.Extensions.Microsoft.DependencyInjection`. And in the ASP.NET Startup class you use
+```c#
+services.AddAutoMapper(); 
+```
+See [this article](https://dotnetcoretutorials.com/2017/09/23/using-automapper-asp-net-core/) for more information.
 
 ## Registering your business logic with DI
 
@@ -36,25 +63,5 @@ You can then register it with AutoFac with the following line of code
 ```c#
 builder.RegisterModule(new BizLogicModule());
 ```
-
-## Registering GenericBizRunner with ASP.NET DI
-The GenericBizRunner library has two AutoFac modules which will register the GenericBizRunner services.
-
-### BizRunnerDiModule<TDefaultDbContext>
-This is the default registering module, which also registers the given `TDefaultDbContext` type to the EF Core type `DbContext`, as well as the `BizRunnerDiModuleBoundedContexts` version. You register this with AutoFac as follows
-```c#
-containerBuilder.RegisterModule(new BizRunnerDiModule<EfCoreContext>());
-```
-
-### BizRunnerDiModuleBoundedContexts
-If you con't want to use a default DbContext then you can use the `BizRunnerDiModuleBoundedContexts` AutoFac module. This only registers the two-part BizRunner's, e.g. `IActionService<YourContext, IYourBizLogic>`. See [Using Bounded Contexts](#) for more on this.
-
-## Registering the AutoMapper mappings
-The GenericBizRunner's `GenericAction(From\To)BizDto(Async)` classes, known as presentation-focused DTO, use AutoMapper to do the copying between the presentation-focused DTOs and the business-focused DTOs. You therefore need to regisiter these mappings with the DI.
-
-I use the AutoMapper own .NET Core DI NuGet package `AutoMapper.Extensions.Microsoft.DependencyInjection`. 
-See [this article](https://dotnetcoretutorials.com/2017/09/23/using-automapper-asp-net-core/) for more information.
-
-## 
 
 
