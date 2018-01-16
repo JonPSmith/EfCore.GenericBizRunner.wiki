@@ -1,0 +1,2 @@
+The GenericBizRunner is aimed at the ASP.NET Core framework, so that is where my examples will come from.
+*It could be used in other applications, like Universal Windows Platform (UWP), but I haven't tried it*.
