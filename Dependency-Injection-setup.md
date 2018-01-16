@@ -10,7 +10,7 @@ In this section I deal with.
 GenericBizRunner needs DI container which is more capable than the standard ASP.NET Core DI container.
 I use [AutoFac](https://autofac.org/) DI container, which works well with ASP.NET DI 
 (see [Microsoft's docs](https://docs.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection#replacing-the-default-services-container) 
-on using AutoFac. You can see how I set up my `ExampleWebApp` by looking at its
+on using AutoFac with ASP.NET Core). You can see how I set up my `ExampleWebApp` by looking at its
 [Startup.cs](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Startup.cs) class - look for the `#region GenericBizRunner parts` region.
 
 *You can use other DI containers, but you will need to write some code to register GenericBizRunner. 
@@ -46,7 +46,8 @@ See [this article](https://dotnetcoretutorials.com/2017/09/23/using-automapper-a
 
 Your business logic should have a interface (see [Your Business Logic](#)), 
 and you need to register that interface with the DI. The easiest way to do this 
-with AutoFac is by using AutoFac's autowire feature, e.g. 
+with AutoFac is by using AutoFac's [assembly scanning](http://autofaccn.readthedocs.io/en/latest/register/scanning.html?highlight=asimplementedinterfaces)
+feature, e.g. 
 create a class in your business logic project/assembly as below
 ```c#
 public class BizLogicModule : AutoFac.Module
@@ -54,7 +55,7 @@ public class BizLogicModule : AutoFac.Module
     protected override void Load(ContainerBuilder builder)
     {
         //Autowire the classes with interfaces
-        builder.RegisterAssemblyTypes(GetType().Assembly).AsImplementedInterfaces();
+        builder.RegisterAssemblyTypes(this.GetType().Assembly).AsImplementedInterfaces();
     }
 }
 ```
