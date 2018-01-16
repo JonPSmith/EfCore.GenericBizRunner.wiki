@@ -18,7 +18,7 @@ Your business logic has to:
 [`BizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/BizActionStatus.cs) abstract class
 2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction???` interface (see ???).
 
-See [Your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Your-Business-logic) for more.
+See [Writing your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) for more.
 
 ## 3. Register everything into the Dependency Injection (DI) container
 Assuming you are going to use AutoFac DI container you need to:
