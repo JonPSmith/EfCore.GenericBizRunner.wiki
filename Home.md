@@ -8,7 +8,7 @@ GenericBizRunner is a library to help write and run business logic that is using
 * [Running your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Running-your-business-logic) in the Wiki.
 * [Using presentation focused DTOs](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Using-presentation-focused-DTOs) in the Wiki.
 
-I also suggest you clone this repo and press F5. This will start the example application (takes some seconds the first time as it is creating the database). The business logic can be found by a) going though the process of buying a book, and b) changing the delivery date of an order.
+I also suggest you clone this repo and press F5. This will start the example application (takes some seconds the first time as it is creating the database). The business logic examples can be found by a) going though the process of buying a book, and b) changing the delivery date of an order.
 
 ## Docs to set up and use GenericBizRunner 
 * [QUICK START guide](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/QUICK-START-guide) in the Wiki.
