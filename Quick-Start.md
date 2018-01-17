@@ -1,6 +1,6 @@
 # Quick start on GenericBizRunner
 
-GenericBizRunner is a library to help write and run business logic that is using Entity Framework Core (EF Core) library for database accesses, normally in an ASP.NET Core web application.
+This details all the steps you need to do to use the GenericBizRunner library.
 
 *NOTE: There is a much longer article called [A library to run your business logic when using Entity Framework Core](#) which gives a more detailed account of how to use the GenericBizRunner library, with examples.*
 
@@ -8,9 +8,9 @@ GenericBizRunner is a library to help write and run business logic that is using
 1. [EfCore.GenericBizRunner](#) in the following projects/assemblies:
    1. The project/assembly(s) that hold your business logic.
    2. The ASP.NET Core project/assembly (for setup).
-2. [AutoMapper](https://www.nuget.org/packages/AutoMapper/) in the project/assembly(s) where you are going to create presentation-focused DTOs (see [Using presentation-focused DTOs](#)).
-3. [AutoMapper.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection/) in the project/assembly where you set up dependency injection.
-4. You most likely will need [Autofac.Extensions.DependencyInjection](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection/) in the project/assembly where you set up dependency injection.
+   3. The project/assembly(s) where you are going to create presentation-focused DTOs (see [Using presentation-focused DTOs](#)).
+1. [AutoMapper.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection/) in the project/assembly where you set up dependency injection.
+1. You most likely will need [Autofac.Extensions.DependencyInjection](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection/) in the project/assembly where you set up dependency injection.
 
 ## 2. Build your business logic using GenericBizRunner pattern
 Your business logic has to:
