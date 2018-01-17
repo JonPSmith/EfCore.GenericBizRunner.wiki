@@ -1,1 +1,1 @@
-Configuration
+Not written yet - see [GenericBizRunnerConfig](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/Configuration/GenericBizRunnerConfig.cs) class and its comments.
