@@ -7,6 +7,10 @@ In this section I cover.
 * Using the BizRunner service to run your business logic
 * How to use the `service.Status` property
 
+## QUICK START - ASP.NET Core code examples
+* See [PlaceOrder Action](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Controllers/CheckoutController.cs#L57-L86).
+* See [ChangeDelivery Action](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Controllers/OrdersController.cs#L59-L91).
+
 ## Using Dependency Injection (DI) to access your business logic
 The GenericBizRunner is designed specifically to make it easy to access your business logic via DI.
 A typical DI reference looks like this: `IActionService<IYourBizLogic>`, which is pretty simple.  
