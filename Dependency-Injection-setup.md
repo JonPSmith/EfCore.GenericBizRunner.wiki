@@ -16,6 +16,9 @@ on using AutoFac with ASP.NET Core). You can see how I set up my `ExampleWebApp`
 *You can use other DI containers, but you will need to write some code to register GenericBizRunner. 
 See [BizRunnerDiModule.cs](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/Configuration/BizRunnerDiModule.cs) for AutoFac version*
 
+## QUICK START - ASP.NET Core code examples
+See [ConfigureService method in Startup class](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Startup.cs#L52-L58).
+
 ## Registering GenericBizRunner with ASP.NET DI
 The GenericBizRunner library has two AutoFac modules which will register the GenericBizRunner services.
 
