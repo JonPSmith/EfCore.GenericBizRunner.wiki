@@ -4,6 +4,10 @@ This section covers
 * What your interface looks like
 * Registering errors and a success message
 
+## QUICK START - ASP.NET Core code examples
+* See [PlaceOrderAction](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/BizLogic/Orders/Concrete/PlaceOrderAction.cs).
+* See [ChangeDeliveryAction](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/BizLogic/Orders/Concrete/ChangeDeliveryAction.cs).
+
 ## What your business logic looks like
 Your business logic has to:
 1. Implement the [`IBizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/IBizActionStatus.cs) interface, which you can do by inheriting the 
