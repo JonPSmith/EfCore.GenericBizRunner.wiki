@@ -28,6 +28,8 @@ containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());
 ### BizRunnerDiModuleBoundedContexts
 If you con't want to use a default DbContext then you can use the `BizRunnerDiModuleBoundedContexts` AutoFac module. This only registers the two-part BizRunner's, e.g. `IActionService<YourContext, IYourBizLogic>`. See [Using Bounded Contexts](#) for more on this.
 
+*NOTE: You can also change the default configuration as part of the startup - see [Configuration options](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Configuration-options) for more. 
+
 To register this Autofac modele you would use
 ```c#
 containerBuilder.RegisterModule(new BizRunnerDiModuleBoundedContexts());
