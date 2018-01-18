@@ -1,1 +1,0 @@
-One of the core ideas is to isolate the business logic from all other layers, but especially the presentation layer.
