@@ -47,9 +47,9 @@ You should use the one that is correct for your business logic - GenericBizRunne
 Once the BizRunner has finished the `service.Status` property contains various information, as shown below:
 1. `service.Status.HasErrors`: This is true if there were errors, else false
 2. `service.Status.Errors`: This contains the list of errors. Each error is of type 
-`[ValidationResult](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.validationresult(v=vs.110).aspx)`, which has the error message, 
+[`ValidationResult`](https://msdn.microsoft.com/en-us/library/system.componentmodel.dataannotations.validationresult(v=vs.110).aspx), which has the error message, 
 and an optional set of property names that the error refers to.
 3. `service.Status.Message`: This is a string. If there are no errors it contains a success message, either set directly by your code, or using a default success message. If there are errors you get the message 
 "Failed with n error(s)".
 
-*NOTE: there is a useful extension method in the ExampleWebApp called `[CopyErrorsToModelState](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Helpers/ValidationHelper.cs)`, which will copy any errors in the `Status` property into ASP.NET Core's `ModelState`, ready to show in the razor page.*
+*NOTE: there is a useful extension method in the ExampleWebApp called [`CopyErrorsToModelState`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Helpers/ValidationHelper.cs), which will copy any errors in the `Status` property into ASP.NET Core's `ModelState`, ready to show in the razor page.*
