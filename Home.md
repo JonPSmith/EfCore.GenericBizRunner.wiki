@@ -3,7 +3,7 @@
 GenericBizRunner is a library to help write and run business logic that is using Entity Framework Core (EF Core) library for database accesses, normally in an ASP.NET Core web application. See [Readme](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/README.md#why-did-i-write-this-library) for why this library was written.
 
 ## Docs to understand things
-* [A library to run your business logic when using Entity Framework Core](#) article (good overview).
+* [A library to run your business logic when using Entity Framework Core](http://www.thereformedprogrammer.net/a-library-to-run-your-business-logic-when-using-entity-framework-core/) article (good overview).
 * [Writing your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) in the Wiki.
 * [Running your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Running-your-business-logic) in the Wiki.
 * [Using presentation focused DTOs](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Using-presentation-focused-DTOs) in the Wiki.
