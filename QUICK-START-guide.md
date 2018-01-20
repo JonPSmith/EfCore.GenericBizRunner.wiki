@@ -46,8 +46,12 @@ Assuming you have a variable called `service` with an instance of the BizRunner 
 ```c#
 var order = service.RunBizAction<MyOutputClass>(myInputDtoInstance);
 ```
+Or for async
+```c#
+var order = await service.RunBizActionAsync<MyOutputClass>(myInputDtoInstance);
+```
 
-*Note: there are different versions of the `RunBizAction` depending on whether the business logic has an input and/or an output.*
+*Note: there are different versions of the `RunBizAction` depending on whether the business logic has an input and/or an output. There are also async versions of the BizRunner service, e.g. `IActionServiceAsync<IMyBizLogicAsync>`.*
 
 You can find out if the business logic ran successfully by testing the `service.Status.HasErrors` boolean property. You can access any errors via the `service.Status.Errors` property. if the business logic ran successfully the `service.Status.Message` will contain a sensible success message.
 
