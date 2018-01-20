@@ -20,7 +20,7 @@ You can use any architecture you like, but in this quick start page I will refer
 Your business logic has to:
 1. Implement the [`IBizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/IBizActionStatus.cs) interface, which you can do by inheriting the 
 [`BizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/BizActionStatus.cs) abstract class
-2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction???` interface (see ???).
+2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction???` interface (see [What your interface looks like](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic#what-your-interface-looks-like)).
 
 See [Writing your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) for more.
 
