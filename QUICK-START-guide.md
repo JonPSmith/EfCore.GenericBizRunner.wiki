@@ -2,17 +2,17 @@
 
 This details all the steps you need to do to use the GenericBizRunner library.
 
-*NOTE: There is a much longer article called [A library to run your business logic when using Entity Framework Core](#) which gives a more detailed account of how to use the GenericBizRunner library, with examples.*
+*NOTE: There is a much longer article called [A library to run your business logic when using Entity Framework Core](http://www.thereformedprogrammer.net/a-library-to-run-your-business-logic-when-using-entity-framework-core/) which gives a more detailed account of how to use the GenericBizRunner library, with examples.*
 
 ## Assumed architecture
 You can use any architecture you like, but in this quick start page I will refer to project/assembly by the names shown in this diagram
 ![Layered Architecture](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/LayeredArchitecture.png)
 
 ## 1. Install the following NuGet packages
-1. [EfCore.GenericBizRunner](#) in the following projects/assemblies:
+1. [EfCore.GenericBizRunner](https://www.nuget.org/packages/EfCore.GenericBizRunner/) in the following projects/assemblies:
    1. **Bizlogic**: The project/assembly(s) that hold your business logic.
    2. **Presentation**: The ASP.NET Core project/assembly (for setup).
-   3. **ServiceLayer**: The project/assembly(s) where you are going to create presentation-focused DTOs (see [Using presentation-focused DTOs](#)).
+   3. **ServiceLayer**: The project/assembly(s) where you are going to create presentation-focused DTOs (see [Anti-corruption feature](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Anti-corruption-feature)).
 1. **Presentation**: [AutoMapper.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection/) in the project/assembly where you set up dependency injection.
 1. **Presentation**: You most likely will need [Autofac.Extensions.DependencyInjection](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection/) in the project/assembly where you set up dependency injection.
 
@@ -55,4 +55,4 @@ var order = await service.RunBizActionAsync<MyOutputClass>(myInputDtoInstance);
 
 You can find out if the business logic ran successfully by testing the `service.Status.HasErrors` boolean property. You can access any errors via the `service.Status.Errors` property. if the business logic ran successfully the `service.Status.Message` will contain a sensible success message.
 
-See [Running your business logic](#) for more.
+See [Running your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Running-your-business-logic) for more.
