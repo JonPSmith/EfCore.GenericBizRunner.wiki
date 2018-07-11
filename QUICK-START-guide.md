@@ -25,7 +25,14 @@ Your business logic has to:
 See [Writing your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) for more.
 
 ## 3. Register everything into the Dependency Injection (DI) container (Presentation layer)
-Assuming you are going to use AutoFac DI container you need to:
+You have the option of registering with either .NET Core DI provider or [AutoFac](https://autofac.org/)
+
+### Registering with .NET Core DI container 
+1. Register GenericBizRunner with `services.RegisterGenericBizRunnerBasic<YourDbContext>();
+2. Register AutoMapper with `services.AddAutoMapper();`
+3. Register your business logic. I recommend my library [etCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi)
+
+### Registering with AutoFac DI container you need to:
 1. Register GenericBizRunner with `containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());`
 2. Register AutoMapper with `services.AddAutoMapper();`
 3. Register your business logic. I recommend AutoFac's assembly scanning, e.g.  
