@@ -17,26 +17,24 @@ on using AutoFac with ASP.NET Core). You can see how I set up my `ExampleWebApp`
 See [BizRunnerDiModule.cs](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/Configuration/BizRunnerDiModule.cs) for AutoFac version*
 
 ## QUICK START - ASP.NET Core code examples
-See [ConfigureService method in Startup class](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Startup.cs#L52-L58).
+See [ConfigureService method in Startup class](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Startup.cs#L52-L58). This shows the AutoFac method, but you can also use the NET Core DI (see below).
 
 ## Registering GenericBizRunner with ASP.NET DI
-The GenericBizRunner library has two AutoFac modules which will register the GenericBizRunner services.
+The GenericBizRunner library supports both the NET Core DI container and also AutoFac.
+All the registering takes an optional `IGenericBizRunnerConfig` instance that allows you to change/add to the BizRunners.
 
-### BizRunnerDiModule<TDefaultDbContext>
-This is the default registering module, which also registers the given `TDefaultDbContext` type to the EF Core type `DbContext`, as well as the `BizRunnerDiModuleBoundedContexts` version. You register this with AutoFac as follows, where `YourContext` is the application's DbContext to access your database.
-```c#
-containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());
-```
+### NET Core Registering
 
-### BizRunnerDiModuleBoundedContexts
-If you con't want to use a default DbContext then you can use the `BizRunnerDiModuleBoundedContexts` AutoFac module. This only registers the two-part BizRunner's, e.g. `IActionService<YourContext, IYourBizLogic>`. See [Using Bounded Contexts](#) for more on this.
+1. The default registering extension method is `RegisterGenericBizRunnerBasic<TDefaultDbContext>()`, 
+which works if you have one application DbContext. 
+2. The other method `RegisterGenericBizRunnerMultiDbContext` is for cases where you have multiple application DbContexts. In that case you will use the `IActionService<YourContext, IYourBizLogic>`. That allows you to choose which DbContext should be used by the BizRunner.
 
-*NOTE: You can also change the default configuration as part of the startup - see [Configuration options](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Configuration-options) for more. 
+### AutoFac Registering
 
-To register this Autofac modele you would use
-```c#
-containerBuilder.RegisterModule(new BizRunnerDiModuleBoundedContexts());
-```
+The two matching extension methods for AutoFac are:
+
+1. `containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());`
+2. `containerBuilder.RegisterModule(new BizRunnerDiModuleBoundedContexts());`
 
 ## Registering the AutoMapper mappings
 The GenericBizRunner's `GenericAction(From\To)BizDto(Async)` classes, known as presentation-focused DTO, use AutoMapper to do the copying between the presentation-focused DTOs and the business-focused DTOs. You therefore need to regisiter these mappings with the DI.
@@ -50,10 +48,15 @@ See [this article](https://dotnetcoretutorials.com/2017/09/23/using-automapper-a
 ## Registering your business logic with DI
 
 Your business logic should have a interface (see [Your Business Logic](#)), 
-and you need to register that interface with the DI. The easiest way to do this 
-with AutoFac is by using AutoFac's [assembly scanning](http://autofaccn.readthedocs.io/en/latest/register/scanning.html?highlight=asimplementedinterfaces)
-feature, e.g. 
-create a class in your business logic project/assembly as below
+and you need to register that interface with the DI. You have two options
+
+### Register using NET Core DI container
+I suggest  my library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi).
+See that project for documentation on how it works.
+
+### Registering with AutoFac
+AutoFac has an [assembly scanning](http://autofaccn.readthedocs.io/en/latest/register/scanning.html?highlight=asimplementedinterfaces)
+feature, e.g. create a class in your business logic project/assembly as below
 ```c#
 public class BizLogicModule : AutoFac.Module
 {
