@@ -30,7 +30,7 @@ You have the option of registering with either .NET Core DI provider or [AutoFac
 ### Registering with .NET Core DI container 
 1. Register GenericBizRunner with `services.RegisterGenericBizRunnerBasic<YourDbContext>();
 2. Register AutoMapper with `services.AddAutoMapper();`
-3. Register your business logic. I recommend my library [etCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi)
+3. Register your business logic. I recommend my library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi)
 
 ### Registering with AutoFac DI container you need to:
 1. Register GenericBizRunner with `containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());`
