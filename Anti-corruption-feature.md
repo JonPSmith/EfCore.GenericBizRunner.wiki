@@ -1,6 +1,6 @@
 The GenericBizRunner framework provides an anti-corruption layer feature (named after the DDD concept of the same name) which isolates the business logic from all higher layers, but especially the presentation layer. It does this by providing two abstract classes that can contains both business logic properties and presentation layer properties. It then implements a copy function that only copies over the business logic properties to the business logic.
 
-*NOTE: I call these classes DTOs (Date Transfer Objects). The other name they are known by in ASP.NET is ViewModel. 
+*NOTE: I call these classes DTOs (Date Transfer Objects). The other name they are known by in ASP.NET is ViewModel.* 
 
 * Defining a presentation-focused DTO
 * Setting up the presentation-focused properties
