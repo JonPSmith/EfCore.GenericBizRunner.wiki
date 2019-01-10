@@ -30,12 +30,12 @@ Here is an example of injecting a multi-DbContext version of the `ActionService`
 ```c#
 public IActionResult PlaceOrder(PlaceOrderInDto dto, 
     [FromServices]IActionService<MyDbContext1, IPlaceOrderAction> service)
-    {
-        //rest of code left out
+{
+    //rest of code left out
 ```
 
 ### 3. Your business logic
-There is no change to your business logic to work with GenericBizRunner's multi-DbContext system (see [writing your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic). You just have to make sure your business logic uses the same DbContext type that you used in the `IActionService<TDbContext, TBizInstance>`. 
+There is no change to your business logic to work with GenericBizRunner's multi-DbContext system (see [writing your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic). You just have to make sure your business logic uses the same DbContext type that you used in the `IActionService<TDbContext, TBizInstance>` DI call. 
 
 
 
