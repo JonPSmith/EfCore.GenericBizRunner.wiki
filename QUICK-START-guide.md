@@ -13,8 +13,7 @@ You can use any architecture you like, but in this quick start page I will refer
    1. **Bizlogic**: The project/assembly(s) that hold your business logic.
    2. **Presentation**: The ASP.NET Core project/assembly (for setup).
    3. **ServiceLayer**: The project/assembly(s) where you are going to create presentation-focused DTOs (see [Anti-corruption feature](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Anti-corruption-feature)).
-1. **Presentation**: [AutoMapper.Extensions.Microsoft.DependencyInjection](https://www.nuget.org/packages/AutoMapper.Extensions.Microsoft.DependencyInjection/) in the project/assembly where you set up dependency injection.
-1. **Presentation**: You most likely will need [Autofac.Extensions.DependencyInjection](https://www.nuget.org/packages/Autofac.Extensions.DependencyInjection/) in the project/assembly where you set up dependency injection.
+1. **Presentation**: You most likely will be using dependency injection to link the projects/assemblies. You need to register GenericBizRunner.
 
 ## 2. Build your business logic using GenericBizRunner pattern (BizLogic Layer)
 Your business logic has to:
@@ -24,21 +23,18 @@ Your business logic has to:
 
 See [Writing your Business Logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) for more.
 
-## 3. Register everything into the Dependency Injection (DI) container (Presentation layer)
-You have the option of registering with either .NET Core DI provider or [AutoFac](https://autofac.org/)
+## 3. Register everything into the Dependency Injection (DI) container
+Here are the steps for registering GenericBizRunner with .NET Core's DI provider. Typically this is done at startup - in an ASP.NET Core applications your code would go in the `ConfigureServices` method in the `Startup` class (see [Startup class in the ExampleWebApp](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/ExampleWebApp/Startup.cs#L49-L62) for example). 
+
 
 ### Registering with .NET Core DI container 
-1. Register GenericBizRunner with `services.RegisterGenericBizRunnerBasic<YourDbContext>();
-2. Register AutoMapper with `services.AddAutoMapper();`
-3. Register your business logic. I recommend my library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi)
+1. Register GenericBizRunner, which will also scan the assemblies that contain your GenericBizRunner DTOs. There are a few options, but here is a typical format. 
+```csharp
+services.RegisterBizRunnerWithDtoScans<YourDbContext>(Assembly.GetAssembly(typeof(OneOfYourBizDTO)));
+```
+3. Register your business logic. I recommend using the library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi) (see link to example code above).
 
-### Registering with AutoFac DI container you need to:
-1. Register GenericBizRunner with `containerBuilder.RegisterModule(new BizRunnerDiModule<YourContext>());`
-2. Register AutoMapper with `services.AddAutoMapper();`
-3. Register your business logic. I recommend AutoFac's assembly scanning, e.g.  
-builder.RegisterAssemblyTypes(GetType().Assembly).AsImplementedInterfaces();
-
-See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Dependency-Injection-setup) for more.
+See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Dependency-Injection-setup) for more. *NOTE: GenericBizRunner can be used in a non-DI situation too.*
 
 ## 4. Create a BizRunner with your business logic (Presentation layer)
 In places where you can inject via DI then if you wanted to run an synchronous business logic who's interface was `IMyBizLogic`, then you would use this signature: `IActionService<IMyBizLogic>`.  
