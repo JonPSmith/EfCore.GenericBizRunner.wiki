@@ -34,7 +34,7 @@ services.RegisterBizRunnerWithDtoScans<YourDbContext>(Assembly.GetAssembly(typeo
 ```
 3. Register your business logic. I recommend using the library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi) (see link to example code above).
 
-See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Dependency-Injection-setup) for more. *NOTE: GenericBizRunner can be used in a non-DI situation too.*
+See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/setup) for more. *NOTE: GenericBizRunner can be used in a non-DI situation too.*
 
 ## 4. Create a BizRunner with your business logic (Presentation layer)
 In places where you can inject via DI then if you wanted to run an synchronous business logic who's interface was `IMyBizLogic`, then you would use this signature: `IActionService<IMyBizLogic>`.  
