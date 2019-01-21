@@ -12,7 +12,7 @@ GenericBizRunner is a library to help write and run business logic that is using
 
 *NOTE: If you own my book [Entity Framework Core in action](http://bit.ly/2m8KRAZ), then read chapter 4.*
 
-I also suggest you clone this repo and press F5. This will start the example application (takes some seconds the first time as it is creating the database). The business logic examples can be found by a) going though the process of buying a book, and b) changing the delivery date of an order.
+I also suggest you clone this repo and press F5. This will start the example application (it uses in-memory databases, so it runs anywhere). The business logic examples can be found by a) going though the process of buying a book, and b) changing the delivery date of an order.
 
 ## Docs to set up and use GenericBizRunner 
 * [QUICK START guide](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/QUICK-START-guide) in the Wiki.
