@@ -30,11 +30,12 @@ Here are the steps for registering GenericBizRunner with .NET Core's DI provider
 ### Registering with .NET Core DI container 
 1. Register GenericBizRunner, which will also scan the assemblies that contain your GenericBizRunner DTOs. There are a few options, but here is a typical format. 
 ```csharp
-services.RegisterBizRunnerWithDtoScans<YourDbContext>(Assembly.GetAssembly(typeof(OneOfYourBizDTO)));
+services.RegisterBizRunnerWithDtoScans<YourDbContext>(
+    Assembly.GetAssembly(typeof(OneOfYourBizDTO)));
 ```
 3. Register your business logic. I recommend using the library [NetCore.AutoRegisterDi](https://github.com/JonPSmith/NetCore.AutoRegisterDi) (see link to example code above).
 
-See [Dependency Injection setup](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/setup) for more. *NOTE: GenericBizRunner can be used in a non-DI situation too.*
+See the [Setup Wiki page](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/setup) for more. *NOTE: GenericBizRunner can be used in a non-DI situation too.*
 
 ## 4. Create a BizRunner with your business logic (Presentation layer)
 In places where you can inject via DI then if you wanted to run an synchronous business logic who's interface was `IMyBizLogic`, then you would use this signature: `IActionService<IMyBizLogic>`.  
