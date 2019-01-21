@@ -4,6 +4,8 @@ GenericBizRunner is a library to help write and run business logic that is using
 
 ## Docs to understand things
 * [A library to run your business logic when using Entity Framework Core](http://www.thereformedprogrammer.net/a-library-to-run-your-business-logic-when-using-entity-framework-core/) article (good overview).
+* [How to write good, testable ASP.NET Core Web API code quickly](https://www.thereformedprogrammer.net/how-to-write-good-testable-asp-net-core-web-api-code-quickly/) article on the [EfCore.GenericServices.AspNetCore](https://github.com/JonPSmith/EfCore.GenericServices) library, which helps with error handling and Web API responses.
+* [Wrapping your business logic with anti-corruption layers](https://www.thereformedprogrammer.net/wrapping-your-business-logic-with-anti-corruption-layers-net-core/) article on the anti-corruption feature.
 * [Writing your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Writing-your-business-logic) in the Wiki.
 * [Running your business logic](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Running-your-business-logic) in the Wiki.
 * [Anti corruption layer feature](https://github.com/JonPSmith/EfCore.GenericBizRunner/wiki/Anti-corruption-feature) in the Wiki.
