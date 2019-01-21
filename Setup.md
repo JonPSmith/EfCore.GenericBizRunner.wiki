@@ -47,4 +47,4 @@ var result= runner.RunBizAction<ServiceLayerBizOutDto>(input);
 //... your code after 
 ```
 
-I suggest looking at the unit tests [in this directory](https://github.com/JonPSmith/EfCore.GenericBizRunner/tree/master/Tests/UnitTests/TestActions) for examples of the different options for setup. 
+I suggest looking at the [NonDiSetup class](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/Configuration/NonDiBizSetup.cs) for the list of methods you can use, and any of these unit tests [in this directory](https://github.com/JonPSmith/EfCore.GenericBizRunner/tree/master/Tests/UnitTests/TestActions) for examples of the different options for setup. 
