@@ -12,8 +12,8 @@ This section covers
 Your business logic has to:
 1. Implement the [`IBizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/IBizActionStatus.cs) interface, which you can do by inheriting the 
 [`BizActionStatus`](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/GenericBizRunner/BizActionStatus.cs) abstract class
-2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction???` interface (see [list of GenericBizRunner interfaces](#the-list-of-genericbizrunner-interfaces).
-3. It can optionally registers errors, and/or set a success message (see [Registering errors and a success message](#registering-errors-and-a-success-message)
+2. It should have an interface for DI, and that interface should inherit from one of the 12 GenericBizRunner's `IGenericAction...` interface (see [list of GenericBizRunner interfaces](#the-list-of-genericbizrunner-interfaces)).
+3. It can optionally registers errors, and/or set a success message (see [Registering errors and a success message](#registering-errors-and-a-success-message)).
 
 Below is an image with a simple piece of business logic code with explanations of each part. 
 You can access the code used in this diagram at [BizActionInOut](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/TestBizLayer/Actions/Concrete/BizActionInOut.cs).
