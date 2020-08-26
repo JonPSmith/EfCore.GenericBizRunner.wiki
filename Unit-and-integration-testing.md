@@ -1,7 +1,7 @@
 This covers unit testing your business logic code outside GenericBizRunner and integration testing on Web APIs that use GenericBizRunner.
 
 ## Unit testing your business logic
-You can, and should test your business logic without using GenericBizRunner. You just create an instance of your business logic and go from there. Have a look at this [unit test](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/Tests/UnitTests/ExampleBizLogic/TestBizLogic.cs) as an example.
+You can, and should test your business logic without using GenericBizRunner. You just create an instance of your business logic and go from there. Have a look at this [unit test](https://github.com/JonPSmith/EfCore.GenericBizRunner/blob/master/TestNetStandard2_0Only/UnitTests/ExampleBizLogic/TestBizLogic.cs) as an example.
 
 *NOTE: remember that GenericBizRunner calls `SaveChanges`, so if you want to check the database update then you need to call `SaveChanges` in the unit test.*
 
